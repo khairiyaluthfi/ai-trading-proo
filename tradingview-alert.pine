@@ -1,0 +1,8 @@
+//@version=5
+indicator("AI Trading Pro - XAUUSD Webhook Feed", overlay=false)
+apiToken = input.string("REPLACE_WITH_API_TOKEN", "API token")
+tfName = timeframe.period
+payload = '{"token":"' + apiToken + '","symbol":"' + syminfo.ticker + '","timeframe":"' + tfName + '","time":' + str.tostring(time_close) + ',"open":' + str.tostring(open) + ',"high":' + str.tostring(high) + ',"low":' + str.tostring(low) + ',"close":' + str.tostring(close) + ',"volume":' + str.tostring(volume) + '}'
+if barstate.isconfirmed
+    alert(payload, alert.freq_once_per_bar_close)
+plot(close, display=display.none)
